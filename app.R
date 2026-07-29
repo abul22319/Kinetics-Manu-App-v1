@@ -81,7 +81,7 @@ ui <- page_sidebar(
   
   navset_bar(
     
-    # ---- Absolute FBF ----
+# Absolute FBF Panel
     nav_panel("Absolute FBF",
               fluidRow(
                 column(width = 6,
@@ -101,7 +101,7 @@ ui <- page_sidebar(
               )
     ),
     
-    # ---- Relative FBF ----
+# Relative FBF panel
     nav_panel("Relative FBF",
               fluidRow(
                 column(width = 6,
@@ -121,7 +121,7 @@ ui <- page_sidebar(
               )
     ),
     
-    # ---- Absolute FVC ----
+# Absolute FVC panel
     nav_panel("Absolute FVC",
               fluidRow(
                 column(width = 6,
@@ -141,7 +141,7 @@ ui <- page_sidebar(
               )
     ),
     
-    # ---- Relative FVC ----
+# Relative FVC panel
     nav_panel("Relative FVC",
               fluidRow(
                 column(width = 6,
@@ -174,7 +174,7 @@ server <- function(input, output, session) {
     stopApp()
   })
   
-  # ---- Dynamic model info box in sidebar ----
+  # Dynamic model info box in sidebar 
   output$model_info <- renderUI({
     if (input$model_type == "mono") {
       tags$div(
@@ -212,7 +212,7 @@ server <- function(input, output, session) {
   })
   
   
-  # ---- Core reactive: run selected model ----
+  # Core reactive: run selected model 
   Work2BDone <- reactive({
     
     req(input$file$datapath, input$direction, input$model_type, input$fc)
@@ -228,7 +228,7 @@ server <- function(input, output, session) {
   })
   
   
-  # ---- Absolute FBF outputs ----
+  # Absolute FBF outputs 
   output$Model.Plot <- renderPlot({
     req(Work2BDone())
     Work2BDone()$Exp.Model_FBF
@@ -250,7 +250,7 @@ server <- function(input, output, session) {
   }, digits = 1)
   
   
-  # ---- Relative FBF outputs ----
+  # Relative FBF outputs 
   output$Model.Plot_FBF_rel <- renderPlot({
     req(Work2BDone())
     Work2BDone()$Exp.Model_FBF_rel
@@ -272,7 +272,7 @@ server <- function(input, output, session) {
   }, digits = 1)
   
   
-  # ---- Absolute FVC outputs ----
+  # Absolute FVC outputs 
   output$Model.Plot_FVC <- renderPlot({
     req(Work2BDone())
     Work2BDone()$Exp.Model_FVC
@@ -294,7 +294,7 @@ server <- function(input, output, session) {
   }, digits = 1)
   
   
-  # ---- Relative FVC outputs ----
+  # Relative FVC outputs 
   output$Model.Plot_FVC_rel <- renderPlot({
     req(Work2BDone())
     Work2BDone()$Exp.Model_FVC_rel
