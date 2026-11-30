@@ -18,7 +18,6 @@ package.check <- lapply(
   }
 )
 
-# Shared Helpers
 
 R_Sqr = function(observed, predicted) {
   Residual_1  = sum((observed - predicted)^2)
@@ -73,7 +72,6 @@ make_plots = function(Data, col_filtered, col_fit, residuals) {
   return(list(Exp.Model = exp_plot, RefLine.Model = ref_plot))
 }
 
-# Mono exp model
 
 MonoExp = function(x, y, fc = 0.15) {
   
